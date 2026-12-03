@@ -1,34 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chetan Ghosh</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',sans-serif;background:#0a0a0a;color:#fff}
-nav{display:flex;justify-content:space-between;padding:20px 8%;position:fixed;width:100%;background:rgba(10,10,10,.9);z-index:10}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 8% 40px}
-.hero-img{width:185px;height:185px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 45px rgba(255,255,255,.3);margin-bottom:28px}
-.hero h1{font-size:3rem} .hero h1 span{color:#5eead4}
-.hero p{color:#aaa;max-width:600px;margin:15px auto}
-.btn{margin-top:25px;display:inline-block;padding:14px 32px;background:#fff;color:#000;text-decoration:none;border-radius:30px;font-weight:700}
-section{padding:70px 8%} h2{font-size:2rem;margin-bottom:30px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#151515;border:1px solid #222;padding:24px;border-radius:14px} .card p{color:#888}
-footer{text-align:center;padding:40px;color:#666;border-top:1px solid #222}
-</style>
-</head>
-<body>
-<nav><div style="font-weight:800">CG</div><div><a href="#projects" style="color:#aaa;text-decoration:none;margin-left:15px">Projects</a><a href="#contact" style="color:#aaa;text-decoration:none;margin-left:15px">Contact</a></div></nav>
-<div class="hero">
-<img class="hero-img" src="IMG_8818.jpeg" alt="Chetan Ghosh">
-<h1>Hi, I'm <span>Chetan Ghosh</span></h1>
-<p>Passionate developer building modern web experiences.</p>
-<a href="#projects" class="btn">View My Work</a>
-</div>
-<section id="projects"><h2>Projects</h2><div class="grid"><div class="card"><h3>Portfolio</h3><p>Hosted on Vercel</p></div><div class="card"><h3>Weather App</h3><p>Live weather using API</p></div><div class="card"><h3>To-Do App</h3><p>Minimal task manager</p></div></div></section>
-<section id="contact"><h2>Contact</h2><div class="grid"><div class="card"><h3>Email</h3><p>chetanghosh@email.com</p></div><div class="card"><h3>GitHub</h3><p>github.com/chetanghosh2-droid</p></div><div class="card"><h3>Location</h3><p>India</p></div></div></section>
-<footer>© 2026 Chetan Ghosh</footer>
-</body>
-</html>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Chetan Ghosh</title><style>body{background:#0a0a0a;color:#fff;font-family:sans-serif;text-align:center;padding:20px}.card{background:#1a1a1a;padding:20px;border-radius:12px;max-width:400px;margin:20px auto}input{padding:10px;width:60%;border-radius:8px;border:none}button{padding:10px 14px;border-radius:8px;background:#5eead4;border:none;font-weight:700} #res{margin-top:15px;color:#5eead4}</style></head><body>
+<h1>Chetan Ghosh</h1><p>Portfolio - Baidyabati</p>
+<div class="card"><h3>Weather App 🌤️</h3><input id="city" placeholder="Kolkata"><button onclick="getW()">Search</button><p id="res"></p></div>
+<script>async function getW(){let c=document.getElementById('city').value||'Kolkata';let r=document.getElementById('res');r.innerText='Loading...';try{let g=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${c}&count=1&format=json`);let gd=await g.json();if(!gd.results){r.innerText='City nahi mila';return}let {latitude,longitude,name}=gd.results[0];let w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);let wd=await w.json();r.innerText=`${name}: ${wd.current_weather.temperature}°C`;}catch(e){r.innerText='Error'}}}</script></body></html>
