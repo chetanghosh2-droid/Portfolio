@@ -1,4 +1,70 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Chetan Ghosh</title><style>body{background:#0a0a0a;color:#fff;font-family:sans-serif;text-align:center;padding:20px}.card{background:#1a1a1a;padding:20px;border-radius:12px;max-width:400px;margin:20px auto}input{padding:10px;width:60%;border-radius:8px;border:none}button{padding:10px 14px;border-radius:8px;background:#5eead4;border:none;font-weight:700} #res{margin-top:15px;color:#5eead4}</style></head><body>
-<h1>Chetan Ghosh</h1><p>Portfolio - Baidyabati</p>
-<div class="card"><h3>Weather App 🌤️</h3><input id="city" placeholder="Kolkata"><button onclick="getW()">Search</button><p id="res"></p></div>
-<script>async function getW(){let c=document.getElementById('city').value||'Kolkata';let r=document.getElementById('res');r.innerText='Loading...';try{let g=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${c}&count=1&format=json`);let gd=await g.json();if(!gd.results){r.innerText='City nahi mila';return}let {latitude,longitude,name}=gd.results[0];let w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);let wd=await w.json();r.innerText=`${name}: ${wd.current_weather.temperature}°C`;}catch(e){r.innerText='Error'}}}</script></body></html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Ghosh</title>
+<style>
+body{margin:0;background:#f8fafc;font-family:system-ui;color:#0f172a}
+.hero{text-align:center;padding:50px 20px 30px;background:#fff}
+.hero img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #0f172a;box-shadow:0 10px 30px rgba(0,0,0,0.15)}
+.hero h1{margin:20px 0 5px;font-size:32px}
+.hero p{color:#64748b;margin:0}
+.container{max-width:900px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.container{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,0.05);border:1px solid #e2e8f0}
+input{width:65%;padding:12px;border-radius:10px;border:1px solid #cbd5e1}
+button{padding:12px 16px;border-radius:10px;border:none;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;margin-left:6px}
+#result{margin-top:12px;background:#f1f5f9;padding:12px;border-radius:10px;color:#0f172a;font-weight:600;min-height:20px}
+.small{font-size:12px;padding:6px 10px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;border-radius:20px;margin-right:5px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hero">
+<img src="photo.jpg" alt="Chetan Ghosh">
+<h1>Chetan Ghosh</h1>
+<p>Aspiring Developer | Building Clean Web Apps</p>
+</div>
+
+<div class="container">
+<div class="card">
+<h3>🌤️ Weather App</h3>
+<p style="font-size:13px;color:#64748b">Search any city - Kolkata, Delhi, Mumbai</p>
+<div style="margin-top:12px;display:flex"><input id="city" value="Kolkata"><button onclick="getWeather()">Search</button></div>
+<div style="margin-top:10px">
+<button class="small" onclick="quick('Kolkata')">Kolkata</button>
+<button class="small" onclick="quick('Delhi')">Delhi</button>
+<button class="small" onclick="quick('Mumbai')">Mumbai</button>
+</div>
+<div id="result">Loading Kolkata...</div>
+</div>
+
+<div class="card">
+<h3>📝 To-Do App</h3>
+<div style="display:flex;margin-top:12px"><input id="tinput" placeholder="New task..."><button onclick="addT()">Add</button></div>
+<div id="tlist" style="margin-top:10px"></div>
+</div>
+</div>
+
+<script>
+function quick(c){document.getElementById('city').value=c;getWeather();}
+async function getWeather(){
+ let city=document.getElementById('city').value||'Kolkata';
+ let r=document.getElementById('result');
+ r.innerText='Loading '+city+'...';
+ try{
+  let g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&format=json');
+  let gd=await g.json(); if(!gd.results){r.innerText='City not found';return;}
+  let lat=gd.results[0].latitude, lon=gd.results[0].longitude, name=gd.results[0].name;
+  let wf=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+  let wd=await wf.json();
+  r.innerHTML=name+'<br>🌡️ '+wd.current_weather.temperature+'°C | 💨 '+wd.current_weather.windspeed+' km/h';
+ }catch(e){r.innerText='Error: '+e.message;}
+}
+getWeather();
+let todos=JSON.parse(localStorage.getItem('todos')||'[]');
+function renderT(){let l=document.getElementById('tlist');l.innerHTML='';todos.forEach((t,i)=>{l.innerHTML+=`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9"><span>${t}</span><button onclick="delT(${i})" style="background:#ef4444;padding:4px 8px">X</button></div>`});localStorage.setItem('todos',JSON.stringify(todos));}
+function addT(){let i=document.getElementById('tinput');if(!i.value.trim())return;todos.push(i.value.trim());i.value='';renderT();}
+function delT(i){todos.splice(i,1);renderT();}renderT();
+</script>
+</body>
+</html>
